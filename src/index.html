@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynal Zeynalov - Java Backend Developer</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100%) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Section */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            position: relative;
+            animation: profilePulse 3s ease-in-out infinite;
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2, #667eea);
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes profilePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .job-title {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .location {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: #f7fafc;
+        }
+
+        .contact-link:hover {
+            color: #667eea;
+            background: #edf2f7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card h2 {
+            color: #1a202c;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.4rem 0;
+            color: #4a5568;
+            position: relative;
+            padding-left: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-category li:hover {
+            padding-left: 1.5rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .skill-category li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category li:hover:before {
+            transform: translateX(3px);
+            font-size: 1.2rem;
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .experience-header {
+            margin-bottom: 1rem;
+        }
+
+        .experience-header h3 {
+            color: #1a202c;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .experience-meta {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .experience-item li {
+            padding: 0.4rem 0;
+            color: #4a5568;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .experience-item li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Projects Section */
+        .project-item {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-item::after {
+            content: '→';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #667eea;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .project-item:hover::after {
+            opacity: 1;
+            right: 1rem;
+        }
+
+        .project-item:hover h3,
+        .project-item:hover .project-tech,
+        .project-item:hover p {
+            color: white;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-item h3 {
+            color: #1a202c;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-item p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Education Section */
+        .education-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .education-item h3 {
+            color: #1a202c;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-meta {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            color: #4a5568;
+        }
+
+        /* Achievements */
+        .achievement-item {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .achievement-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .medal-icon {
+            font-size: 2rem;
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .language-item {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .language-item strong {
+            color: #1a202c;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .language-item span {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header .job-title {
+                font-size: 1.2rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body><!-- Animated Background Particles -->
+<div class="particles" id="particles"></div>
+<div class="container" style="position: relative; z-index: 1;"><!-- Header -->
+    <div class="header">
+        <div class="profile-image">
+            👨‍💻
+        </div>
+        <h1 id="full-name">Zeynal Zeynalov</h1>
+        <div class="job-title" id="job-title">
+            Java Backend Developer
+        </div>
+        <div class="location" id="location">
+            📍 Baku, Azerbaijan
+        </div>
+        <div class="contact-links"><a href="tel:+994517075027" class="contact-link" id="phone-link"> 📞 <span id="phone">+994 51 707 50 27</span> </a> <a href="mailto:zeynalzeynalov777@gmail.com" class="contact-link" id="email-link"> ✉️ <span id="email">zeynalzeynalov777@gmail.com</span> </a> <a href="https://github.com/zeynCoder" target="_blank" rel="noopener noreferrer" class="contact-link" id="github-link"> 💻 <span id="github">github.com/zeynCoder</span> </a>
+        </div>
+    </div><!-- Professional Summary -->
+    <div class="card full-width">
+        <h2>Peşəkar Xülasə</h2>
+        <p id="summary-text" style="color: #4a5568; font-size: 1.05rem; line-height: 1.8;">Güclü analitik düşüncə və backend sistemlər qurmaqda praktik təcrübəyə malik, motivasiyalı və intizamlı Java Backend Developer. Sərhəd nəzarəti sahəsində əldə etdiyim təcrübə ilə hər bir layihəyə diqqət, məsuliyyət və strukturlaşdırılmış problem həlli yanaşması gətirirəm. Hazırda real dünya tətbiqləri və davamlı öyrənmə vasitəsilə Java texnologiyalarında bacarıqlarımı inkişaf etdirirəm.</p>
+    </div><!-- Content Grid -->
+    <div class="content-grid"><!-- Technical Skills -->
+        <div class="card">
+            <h2>Texniki Bacarıqlar</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Core Java</h3>
+                    <ul>
+                        <li>Java SE / EE</li>
+                        <li>OOP Principles</li>
+                        <li>SOLID</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Frameworks</h3>
+                    <ul>
+                        <li>Spring Boot</li>
+                        <li>Spring MVC</li>
+                        <li>Spring Data JPA</li>
+                        <li>Hibernate ORM</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>PostgreSQL</li>
+                        <li>JDBC</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools &amp; Other</h3>
+                    <ul>
+                        <li>Git &amp; GitHub</li>
+                        <li>Maven, Gradle</li>
+                        <li>REST API</li>
+                        <li>Docker</li>
+                        <li>Postman</li>
+                    </ul>
+                </div>
+            </div>
+        </div><!-- Languages -->
+        <div class="card">
+            <h2>Dillər</h2>
+            <div class="languages-grid">
+                <div class="language-item"><strong>Azərbaycan</strong> <span>Ana dili</span>
+                </div>
+                <div class="language-item"><strong>İngilis</strong> <span>Orta səviyyə</span>
+                </div>
+                <div class="language-item"><strong>Rus</strong> <span>Orta səviyyə</span>
+                </div>
+                <div class="language-item"><strong>Türk</strong> <span>Səlis</span>
+                </div>
+            </div>
+        </div>
+    </div><!-- Experience -->
+    <div class="card full-width">
+        <h2>İş Təcrübəsi</h2>
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3>Dövlət Sərhəd Xidməti</h3>
+                <div class="experience-meta">
+                    Sərhəd Nəzarəti Zabiti | 2022 – 2024
+                </div>
+            </div>
+            <ul>
+                <li>Sərhəd keçid sənədlərinin nəzarəti və sərnişin məlumatlarının qeydiyyatına nəzarət</li>
+                <li>Elektron sistemlərə məlumat daxil edilməsində dəqiqlik və uyğunluğun təmin edilməsi</li>
+                <li>Yüksək təzyiq altında əməliyyat mühitində intizam, diqqət və məsuliyyətin nümayiş etdirilməsi</li>
+                <li>Real vaxt problemlərinin həlli vasitəsilə problem həlli və analitik bacarıqların gücləndirilməsi</li>
+            </ul>
+        </div>
+    </div><!-- Projects -->
+    <div class="card full-width">
+        <h2>Layihələr</h2>
+        <div class="project-item">
+            <h3>1. Employee Management System</h3>
+            <div class="project-tech">
+                Java, Spring Boot, MySQL, Docker
+            </div>
+            <p>REST API və layered architecture istifadə edərək işçi məlumatlarının effektiv idarə edilməsi üçün hazırlanmış sistem.</p>
+        </div>
+        <div class="project-item">
+            <h3>2. Library Management App</h3>
+            <div class="project-tech">
+                Spring Boot, Hibernate, PostgreSQL
+            </div>
+            <p>Autentifikasiya və rol əsaslı giriş nəzarəti ilə kitab inventarı və istifadəçi idarəetməsi üçün dizayn edilmiş tətbiq.</p>
+        </div>
+        <div class="project-item">
+            <h3>3. E-Commerce Backend</h3>
+            <div class="project-tech">
+                Java, Spring MVC, JPA
+            </div>
+            <p>Alış-veriş səbəti məntiqi, sifariş izləmə və istifadəçi xidmətlərinin tətbiqi.</p>
+        </div>
+    </div><!-- Education & Courses -->
+    <div class="content-grid">
+        <div class="card">
+            <h2>Təhsil</h2>
+            <div class="education-item">
+                <h3>Azərbaycan Memarlıq və İnşaat Universiteti</h3>
+                <div class="education-meta">
+                    2016 – 2020
+                </div>
+                <p>Bakalavr dərəcəsi - İnşaat Materialları və Məhsulları Texnologiyası</p>
+            </div>
+            <div class="education-item" style="margin-top: 2rem;">
+                <h3>FamilyTech Education Center</h3>
+                <div class="education-meta">
+                    2025 – Davam edir
+                </div>
+                <p>Java Backend Development - Java, OOP, SQL və veb texnologiyaları üzrə praktik və nəzəri mövzular</p>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Nailiyyətlər</h2>
+            <div class="achievement-item">
+                <div class="medal-icon">
+                    🏅
+                </div>
+                <div><strong>Vətən Müharibəsi İştirakçısı</strong>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">
+                        2020
+                    </div>
+                </div>
+            </div>
+            <div class="achievement-item">
+                <div class="medal-icon">
+                    🎖️
+                </div>
+                <div><strong>"Cəbrayılın azad olunmasına görə" medalı</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const defaultConfig = {
+        full_name: "Zeynal Zeynalov",
+        job_title: "Java Backend Developer",
+        location: "Baku, Azerbaijan",
+        summary_text: "Güclü analitik düşüncə və backend sistemlər qurmaqda praktik təcrübəyə malik, motivasiyalı və intizamlı Java Backend Developer. Sərhəd nəzarəti sahəsində əldə etdiyim təcrübə ilə hər bir layihəyə diqqət, məsuliyyət və strukturlaşdırılmış problem həlli yanaşması gətirirəm. Hazırda real dünya tətbiqləri və davamlı öyrənmə vasitəsilə Java texnologiyalarında bacarıqlarımı inkişaf etdirirəm.",
+        phone: "+994 51 707 50 27",
+        email: "zeynalzeynalov777@gmail.com",
+        github: "github.com/zeynCoder",
+        background_color: "#667eea",
+        card_background: "#ffffff",
+        text_color: "#2d3748",
+        accent_color: "#667eea",
+        font_family: "Segoe UI",
+        font_size: 16
+    };
+
+    async function onConfigChange(config) {
+        const fullName = config.full_name || defaultConfig.full_name;
+        const jobTitle = config.job_title || defaultConfig.job_title;
+        const location = config.location || defaultConfig.location;
+        const summaryText = config.summary_text || defaultConfig.summary_text;
+        const phone = config.phone || defaultConfig.phone;
+        const email = config.email || defaultConfig.email;
+        const github = config.github || defaultConfig.github;
+        const backgroundColor = config.background_color || defaultConfig.background_color;
+        const cardBackground = config.card_background || defaultConfig.card_background;
+        const textColor = config.text_color || defaultConfig.text_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+        const customFont = config.font_family || defaultConfig.font_family;
+        const baseSize = config.font_size || defaultConfig.font_size;
+
+        // Update text content
+        document.getElementById('full-name').textContent = fullName;
+        document.getElementById('job-title').textContent = jobTitle;
+        document.getElementById('location').textContent = `📍 ${location}`;
+        document.getElementById('summary-text').textContent = summaryText;
+        document.getElementById('phone').textContent = phone;
+        document.getElementById('email').textContent = email;
+        document.getElementById('github').textContent = github;
+
+        // Update links
+        document.getElementById('phone-link').href = `tel:${phone.replace(/\s/g, '')}`;
+        document.getElementById('email-link').href = `mailto:${email}`;
+        const githubUrl = github.startsWith('http') ? github : `https://${github}`;
+        document.getElementById('github-link').href = githubUrl;
+
+        // Update colors
+        document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${backgroundColor}dd 100%)`;
+        document.body.style.color = textColor;
+
+        const cards = document.querySelectorAll('.card, .header');
+        cards.forEach(card => {
+            card.style.background = cardBackground;
+        });
+
+        const h2Elements = document.querySelectorAll('.card h2');
+        h2Elements.forEach(h2 => {
+            h2.style.borderBottomColor = accentColor;
+        });
+
+        const accentElements = document.querySelectorAll('.job-title, .experience-meta, .education-meta, .project-tech, .skill-category h3, .language-item span');
+        accentElements.forEach(el => {
+            el.style.color = accentColor;
+        });
+
+        const beforeElements = document.querySelectorAll('.skill-category li, .experience-item li');
+        beforeElements.forEach(el => {
+            el.style.setProperty('--accent-color', accentColor);
+        });
+
+        // Update font
+        const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+        document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+        // Update font sizes
+        document.body.style.fontSize = `${baseSize}px`;
+        document.querySelector('.header h1').style.fontSize = `${baseSize * 2.5}px`;
+        document.querySelector('.header .job-title').style.fontSize = `${baseSize * 1.5}px`;
+        document.querySelector('.header .location').style.fontSize = `${baseSize * 1.1}px`;
+
+        const h2s = document.querySelectorAll('.card h2');
+        h2s.forEach(h2 => h2.style.fontSize = `${baseSize * 1.8}px`);
+    }
+
+    // Create animated particles
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const size = Math.random() * 5 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 20}s`;
+            particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    createParticles();
+
+    if (window.elementSdk) {
+        window.elementSdk.init({
+            defaultConfig,
+            onConfigChange,
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.card_background || defaultConfig.card_background,
+                        set: (value) => {
+                            config.card_background = value;
+                            window.elementSdk.setConfig({ card_background: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            config.accent_color = value;
+                            window.elementSdk.setConfig({ accent_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["full_name", config.full_name || defaultConfig.full_name],
+                ["job_title", config.job_title || defaultConfig.job_title],
+                ["location", config.location || defaultConfig.location],
+                ["summary_text", config.summary_text || defaultConfig.summary_text],
+                ["phone", config.phone || defaultConfig.phone],
+                ["email", config.email || defaultConfig.email],
+                ["github", config.github || defaultConfig.github]
+            ])
+        });
+    }
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c6023de52e9078',t:'MTc2Mjc4MjUyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
